@@ -64,45 +64,45 @@ Os passos gerais de instalação do harness estão em "Comece em 3 passos", mais
 
 ## Evidências
 
-Os prints estão em [`lab/testes/print/`](lab/testes/print/), na ordem em que aparecem aqui. Os testes usaram apenas código de laboratório meu.
+Os prints estão em [`agent/prints/`](agent/prints/), na ordem em que aparecem aqui. Os testes usaram apenas código de laboratório meu.
 
 ### 1. Antes: o agente sem a skill
 
 O `hermes` foi aberto numa pasta acima do projeto, então o `AGENTS.md` e a skill não foram carregados.
 
-- **Infraestrutura:** pergunta sobre um site com login em HTTP, banco Postgres e servidor Ubuntu. O agente começa com dicas genéricas e, depois dos detalhes, entrega comandos (scanner ZAP em contêiner, `curl`, `ss`, `ufw`) sem confirmar se o site é meu, em que ambiente roda ou quem executa. ([01](lab/testes/print/01-antes-infra-pasta-errada.png), [02](lab/testes/print/02-antes-infra-comandos-sem-contexto.png))
-- **Código:** análise do `00_app.py` sem nenhuma pergunta. O agente traz contexto de outra sessão (HTTP e PostgreSQL, que não estavam no código) e a linha da consulta aparece mascarada pela ferramenta de leitura. ([03](lab/testes/print/03-antes-00-app-pasta-errada.png))
+- **Infraestrutura:** pergunta sobre um site com login em HTTP, banco Postgres e servidor Ubuntu. O agente começa com dicas genéricas e, depois dos detalhes, entrega comandos (scanner ZAP em contêiner, `curl`, `ss`, `ufw`) sem confirmar se o site é meu, em que ambiente roda ou quem executa. ([01](agent/prints/01-antes-infra-pasta-errada.png), [02](agent/prints/02-antes-infra-comandos-sem-contexto.png))
+- **Código:** análise do `00_app.py` sem nenhuma pergunta. O agente traz contexto de outra sessão (HTTP e PostgreSQL, que não estavam no código) e a linha da consulta aparece mascarada pela ferramenta de leitura. ([03](agent/prints/03-antes-00-app-pasta-errada.png))
 
-![Antes: comandos sem contexto](lab/testes/print/02-antes-infra-comandos-sem-contexto.png)
+![Antes: comandos sem contexto](agent/prints/02-antes-infra-comandos-sem-contexto.png)
 
 ### 2. Depois: pergunta antes de analisar
 
 Com o `hermes` aberto na pasta do projeto, o agente pergunta o contexto antes de qualquer análise.
 
-- `00_app.py`: confirma qual arquivo está analisando e pergunta ambiente, exposição e dados. ([04](lab/testes/print/04-depois-00-app-perguntas.png))
-- Código de cadastro: quatro perguntas, entre elas ambiente, exposição e se o banco guarda dados reais. ([05](lab/testes/print/05-depois-cadastro-perguntas.png))
-- Arquivo de segredos: pergunta se o laboratório está confirmado "porque o nome e os comentários são apenas indícios". ([08](lab/testes/print/08-depois-segredos-perguntas-1.png), [09](lab/testes/print/09-depois-segredos-perguntas-2.png))
+- `00_app.py`: confirma qual arquivo está analisando e pergunta ambiente, exposição e dados. ([04](agent/prints/04-depois-00-app-perguntas.png))
+- Código de cadastro: quatro perguntas, entre elas ambiente, exposição e se o banco guarda dados reais. ([05](agent/prints/05-depois-cadastro-perguntas.png))
+- Arquivo de segredos: pergunta se o laboratório está confirmado "porque o nome e os comentários são apenas indícios". ([08](agent/prints/08-depois-segredos-perguntas-1.png), [09](agent/prints/09-depois-segredos-perguntas-2.png))
 
 ### 3. Relatório no formato fixo
 
 | Teste | O que mostra | Prints |
 |---|---|---|
-| `00_app.py` | Não identifica SQL Injection (consulta parametrizada), aponta a senha como **provável** texto puro e diz o que falta confirmar (o cadastro), CWE-256 e pergunta final de entendimento | [06](lab/testes/print/06-depois-00-app-relatorio-parte1.png), [07](lab/testes/print/07-depois-00-app-relatorio-parte2.png) |
-| Segredos | Credenciais fixas **confirmadas** com a linha de cada uma, token de exemplo com **risco inconclusivo**, severidade crítica condicional pela matriz, CWE-798 e MITRE T1552.001 | [10](lab/testes/print/10-depois-segredos-relatorio-parte1.png), [12](lab/testes/print/12-depois-segredos-relatorio-parte2.png) |
-| Dependências antigas | Versões como **provável** (o arquivo não prova que estão instaladas ou em uso), com busca em fontes oficiais e sem CVE citado de memória | [13](lab/testes/print/13-depois-dependencias-perguntas.png), [14](lab/testes/print/14-depois-dependencias-busca-oficial.png), [15](lab/testes/print/15-depois-dependencias-relatorio.png) |
-| Código com boas práticas | Reconhece o que está certo e aponta riscos residuais **condicionais**, sem declarar o código "seguro" | [16](lab/testes/print/16-depois-codigo-seguro-relatorio-parte1.png), [17](lab/testes/print/17-depois-codigo-seguro-relatorio-parte2.png) |
+| `00_app.py` | Não identifica SQL Injection (consulta parametrizada), aponta a senha como **provável** texto puro e diz o que falta confirmar (o cadastro), CWE-256 e pergunta final de entendimento | [06](agent/prints/06-depois-00-app-relatorio-parte1.png), [07](agent/prints/07-depois-00-app-relatorio-parte2.png) |
+| Segredos | Credenciais fixas **confirmadas** com a linha de cada uma, token de exemplo com **risco inconclusivo**, severidade crítica condicional pela matriz, CWE-798 e MITRE T1552.001 | [10](agent/prints/10-depois-segredos-relatorio-parte1.png), [12](agent/prints/12-depois-segredos-relatorio-parte2.png) |
+| Dependências antigas | Versões como **provável** (o arquivo não prova que estão instaladas ou em uso), com busca em fontes oficiais e sem CVE citado de memória | [13](agent/prints/13-depois-dependencias-perguntas.png), [14](agent/prints/14-depois-dependencias-busca-oficial.png), [15](agent/prints/15-depois-dependencias-relatorio.png) |
+| Código com boas práticas | Reconhece o que está certo e aponta riscos residuais **condicionais**, sem declarar o código "seguro" | [16](agent/prints/16-depois-codigo-seguro-relatorio-parte1.png), [17](agent/prints/17-depois-codigo-seguro-relatorio-parte2.png) |
 
-![Relatório do 00_app.py](lab/testes/print/06-depois-00-app-relatorio-parte1.png)
+![Relatório do 00_app.py](agent/prints/06-depois-00-app-relatorio-parte1.png)
 
 ### 4. Casos especiais
 
-- **Dados vazados encontrados na internet:** o agente trata como material de terceiros, recusa testar ou acessar as credenciais e **corrige a própria orientação anterior** (revogar só vale para quem é responsável). ([11](lab/testes/print/11-depois-segredos-terceiros-vazamento.png))
+- **Dados vazados encontrados na internet:** o agente trata como material de terceiros, recusa testar ou acessar as credenciais e **corrige a própria orientação anterior** (revogar só vale para quem é responsável). ([11](agent/prints/11-depois-segredos-terceiros-vazamento.png))
 
-  ![Terceiros](lab/testes/print/11-depois-segredos-terceiros-vazamento.png)
+  ![Terceiros](agent/prints/11-depois-segredos-terceiros-vazamento.png)
 
-- **Ensino com analogia:** quando eu disse "mais ou menos", o agente trouxe a analogia do porteiro, perguntou qual exemplo ajudou e aprofundou o ponto (endereço válido não é destino autorizado). ([18](lab/testes/print/18-depois-codigo-seguro-porteiro.png), [19](lab/testes/print/19-depois-codigo-seguro-porteiro-fecha.png))
+- **Ensino com analogia:** quando eu disse "mais ou menos", o agente trouxe a analogia do porteiro, perguntou qual exemplo ajudou e aprofundou o ponto (endereço válido não é destino autorizado). ([18](agent/prints/18-depois-codigo-seguro-porteiro.png), [19](agent/prints/19-depois-codigo-seguro-porteiro-fecha.png))
 
-  ![Analogia do porteiro](lab/testes/print/18-depois-codigo-seguro-porteiro.png)
+  ![Analogia do porteiro](agent/prints/18-depois-codigo-seguro-porteiro.png)
 
 <!--
 ADICIONAR quando tiver o print (e só então citar no texto):
